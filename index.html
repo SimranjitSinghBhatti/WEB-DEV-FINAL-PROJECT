@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Seating Arrangement Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="#home"><span class="brand-icon" aria-hidden="true">▦</span> ExamSeat</a>
+            <nav aria-label="Main navigation">
+                <a href="#home">Dashboard</a>
+                <a href="#setup">Exam setup</a>
+                <a href="#arrangement">Seating plan</a>
+            </nav>
+        </div>
+    </header>
+    <main id="home" class="container">
+        <section class="hero">
+            <span class="eyebrow">EXAMINATION MANAGEMENT</span>
+            <h1>Exam Seating Arrangement Generator</h1>
+            <p>Organize students, manage examination halls and plan conflict-free seat allocations.</p>
+        </section>
+
+        <section class="stats" aria-label="Allocation statistics">
+            <article class="stat"><span>Total students</span><strong>0</strong><small>Students in plan</small></article>
+            <article class="stat"><span>Examination halls</span><strong>0</strong><small>Halls in plan</small></article>
+            <article class="stat"><span>Allocated seats</span><strong>0 / 0</strong><small>Seats used / capacity</small></article>
+            <article class="stat"><span>Duplicate assignments</span><strong class="success">0</strong><small>Duplicate roll numbers</small></article>
+        </section>
+
+        <section class="panel" id="setup">
+            <div class="section-heading"><div><h2>Exam setup</h2><p>Enter examination details and student information.</p></div><span class="tag">Ready to generate</span></div>
+            <form>
+                <div class="form-grid">
+                    <div class="field"><label for="exam">Exam name</label><input id="exam" name="exam" type="text" placeholder="e.g. Semester 1 Examination"></div>
+                    <div class="field"><label for="date">Exam date</label><input id="date" name="date" type="date"></div>
+                    <div class="field"><label for="session">Exam session</label><select id="session" name="session"><option>Morning</option><option>Afternoon</option></select></div>
+                    <div class="field"><label for="halls">Number of halls</label><input id="halls" name="halls" type="number" min="1" max="50" required value="2"></div>
+                    <div class="field"><label for="rows">Rows per hall</label><input id="rows" name="rows" type="number" min="1" max="30" required value="2"></div>
+                    <div class="field"><label for="columns">Seats per row</label><input id="columns" name="columns" type="number" min="1" max="30" required value="3"></div>
+                    <div class="field full"><label for="students">Student roll numbers and departments</label><textarea id="students" name="students" rows="5" placeholder="CSE001, CSE&#10;ECE001, ECE&#10;CSE002, CSE"></textarea><small>Enter one student per line, using roll number and department separated by a comma.</small></div>
+                </div>
+                <div class="options">
+                    <label><input type="checkbox" checked disabled> Prevent duplicate seat assignments (always on)</label>
+                    <label><input type="checkbox" id="separate" checked> Separate same-department students horizontally and vertically</label>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="primary">Generate seating arrangement</button>
+                    <button type="reset" class="secondary">Reset form</button>
+                </div>
+                <p class="notice" id="notice" role="status" aria-live="polite">Enter student details and generate a seating plan.</p>
+            </form>
+        </section>
+
+        <section class="panel" id="arrangement">
+            <div class="section-heading"><div><h2>Seating arrangement</h2><p>Generate a plan to view student seat assignments.</p></div><span class="tag">No plan</span></div>
+            <div class="legend"></div>
+            <div class="hall-grid"></div>
+        </section>
+        <section class="panel" id="allocation">
+            <div class="section-heading"><div><h2>Student allocation list</h2><p>No seat assignments yet.</p></div></div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th scope="col">Roll number</th><th scope="col">Department</th><th scope="col">Hall</th><th scope="col">Seat number</th><th scope="col">Status</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <footer>ExamSeat &middot; Examination seating management &middot; Student project</footer>
+</body>
+</html>
